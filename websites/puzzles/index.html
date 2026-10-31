@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Головоломки</title>
+    <link rel="shortcut icon" href="../../src/img/logo.png">
+    <!-- Тема применяется до первой отрисовки, чтобы не мигал экран -->
+    <script src="../../js/theme.js?v=4"></script>
+    <link rel="stylesheet" href="style.css?v=1">
+</head>
+<body>
+
+    <!-- Шапка: выход на главный сайт, достижения, тема -->
+    <header class="topbar">
+        <a href="../../" data-home-section="projects" class="back" aria-label="Вернуться на главный сайт" title="Вернуться на главный сайт">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 -960 960 960" aria-hidden="true"><path d="M560-240 320-480l240-240 56 56-184 184 184 184-56 56Z"/></svg>
+        </a>
+        <div class="brand">Головоломки</div>
+        <div class="topbar-tools">
+            <button type="button" class="tool-btn" id="ach-btn">
+                <span aria-hidden="true">🏆</span>
+                <span class="tool-btn_text">Достижения</span>
+                <b id="ach-count">0/0</b>
+            </button>
+            <button type="button" class="tool-btn theme-toggle" data-theme-toggle>
+                <span class="theme-toggle_icon" aria-hidden="true"></span>
+                <span class="theme-toggle_text tool-btn_text">Светлая тема</span>
+            </button>
+        </div>
+    </header>
+
+    <main class="main">
+
+        <!-- Выбор головоломки -->
+        <section id="hub" class="hub">
+            <h1>Выберите головоломку</h1>
+            <p class="lead">Пять видов головоломок с уровнями сложности, рекордами и достижениями. Прогресс сохраняется в браузере.</p>
+            <div id="hub-grid" class="hub-grid"></div>
+        </section>
+
+        <!-- Игровой экран: доска строится в script.js -->
+        <section id="game" class="game hidden">
+            <div class="game-bar">
+                <button type="button" class="btn btn-ghost" id="to-hub">&larr; К списку</button>
+                <h2 id="game-title"></h2>
+                <div class="game-stats">
+                    <span class="chip">Время <b id="stat-time">0:00</b></span>
+                    <span class="chip">Ходы <b id="stat-moves">0</b></span>
+                    <span class="chip hidden" id="stat-extra"><span id="stat-extra-label"></span> <b id="stat-extra-value"></b></span>
+                </div>
+            </div>
+
+            <div class="game-controls">
+                <div id="diff" class="segmented" role="group" aria-label="Сложность"></div>
+                <div id="game-actions" class="game-actions"></div>
+                <button type="button" class="btn" id="restart">Заново</button>
+            </div>
+
+            <p id="game-hint" class="game-hint"></p>
+
+            <div id="board" class="board"></div>
+        </section>
+    </main>
+
+    <!-- Итог: победа или поражение -->
+    <div id="result" class="modal hidden" role="dialog" aria-labelledby="result-title">
+        <div class="modal-box">
+            <div id="result-icon" class="result-icon" aria-hidden="true">🎉</div>
+            <h2 id="result-title">Решено!</h2>
+            <p id="result-badge" class="result-badge hidden">Новый рекорд!</p>
+            <div id="result-stats" class="result-stats"></div>
+            <div class="modal-actions">
+                <button type="button" class="btn" id="result-again">Ещё раз</button>
+                <button type="button" class="btn btn-ghost" id="result-hub">К списку</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Достижения -->
+    <div id="ach" class="modal hidden" role="dialog" aria-labelledby="ach-title">
+        <div class="modal-box modal-box_wide">
+            <div class="modal-head">
+                <div>
+                    <h2 id="ach-title">Достижения</h2>
+                    <p id="ach-summary" class="muted"></p>
+                </div>
+                <button type="button" class="icon-btn" id="ach-close" aria-label="Закрыть">&times;</button>
+            </div>
+            <div id="ach-list" class="ach-list"></div>
+            <div class="modal-actions">
+                <button type="button" class="btn btn-ghost" id="ach-reset">Сбросить прогресс</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Уведомления о достижениях -->
+    <div id="toasts" class="toasts" aria-live="polite"></div>
+
+    <script src="script.js?v=1"></script>
+</body>
+</html>

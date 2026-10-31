@@ -1,0 +1,67 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300" width="400" height="300">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#1d1630"/>
+      <stop offset="1" stop-color="#0f0b1a"/>
+    </linearGradient>
+    <linearGradient id="acc" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#a78bfa"/>
+      <stop offset="1" stop-color="#7c3aed"/>
+    </linearGradient>
+    <radialGradient id="lamp" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#fff6c8"/>
+      <stop offset="0.45" stop-color="#ffd54f"/>
+      <stop offset="1" stop-color="#ffb300"/>
+    </radialGradient>
+  </defs>
+  <rect width="400" height="300" fill="url(#bg)"/>
+
+  <!-- Пятнашки -->
+  <g font-family="Arial, sans-serif" font-weight="bold" font-size="22" text-anchor="middle">
+    <rect x="30" y="40" width="44" height="44" rx="9" fill="url(#acc)"/>
+    <text x="52" y="70" fill="#14092b">1</text>
+    <rect x="80" y="40" width="44" height="44" rx="9" fill="url(#acc)"/>
+    <text x="102" y="70" fill="#14092b">2</text>
+    <rect x="30" y="90" width="44" height="44" rx="9" fill="#2a2044"/>
+    <text x="52" y="120" fill="#ece8f8">5</text>
+    <rect x="80" y="90" width="44" height="44" rx="9" fill="#2a2044"/>
+    <text x="102" y="120" fill="#ece8f8">3</text>
+    <rect x="130" y="40" width="44" height="44" rx="9" fill="#2a2044"/>
+    <text x="152" y="70" fill="#ece8f8">4</text>
+  </g>
+
+  <!-- Огоньки -->
+  <g>
+    <rect x="230" y="40" width="34" height="34" rx="8" fill="url(#lamp)"/>
+    <rect x="270" y="40" width="34" height="34" rx="8" fill="#2a2044"/>
+    <rect x="310" y="40" width="34" height="34" rx="8" fill="url(#lamp)"/>
+    <rect x="230" y="80" width="34" height="34" rx="8" fill="#2a2044"/>
+    <rect x="270" y="80" width="34" height="34" rx="8" fill="url(#lamp)"/>
+    <rect x="310" y="80" width="34" height="34" rx="8" fill="#2a2044"/>
+  </g>
+
+  <!-- Судоку -->
+  <g font-family="Arial, sans-serif" font-size="18" text-anchor="middle">
+    <rect x="30" y="160" width="150" height="100" rx="10" fill="#1d1630" stroke="#a78bfa" stroke-width="2"/>
+    <line x1="80" y1="160" x2="80" y2="260" stroke="#362a55" stroke-width="2"/>
+    <line x1="130" y1="160" x2="130" y2="260" stroke="#362a55" stroke-width="2"/>
+    <line x1="30" y1="210" x2="180" y2="210" stroke="#362a55" stroke-width="2"/>
+    <text x="55" y="192" fill="#ece8f8" font-weight="bold">7</text>
+    <text x="155" y="192" fill="#a78bfa">3</text>
+    <text x="105" y="242" fill="#ece8f8" font-weight="bold">9</text>
+  </g>
+
+  <!-- Мемори и сапёр -->
+  <g>
+    <rect x="220" y="160" width="46" height="62" rx="8" fill="url(#acc)"/>
+    <rect x="274" y="160" width="46" height="62" rx="8" fill="#2a2044" stroke="#4ade80" stroke-width="2"/>
+    <text x="297" y="200" font-size="26" text-anchor="middle">🦊</text>
+    <rect x="328" y="160" width="46" height="62" rx="8" fill="url(#acc)"/>
+    <rect x="220" y="232" width="28" height="28" rx="5" fill="#2a2044"/>
+    <text x="234" y="252" font-family="Arial, sans-serif" font-size="16" font-weight="bold" fill="#60a5fa" text-anchor="middle">1</text>
+    <rect x="252" y="232" width="28" height="28" rx="5" fill="#2a2044"/>
+    <text x="266" y="252" font-size="15" text-anchor="middle">🚩</text>
+    <rect x="284" y="232" width="28" height="28" rx="5" fill="#2a2044"/>
+    <text x="298" y="252" font-family="Arial, sans-serif" font-size="16" font-weight="bold" fill="#4ade80" text-anchor="middle">2</text>
+  </g>
+</svg>

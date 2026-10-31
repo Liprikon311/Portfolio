@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Городской дрифт</title>
+    <link rel="shortcut icon" href="../../src/img/logo.png">
+    <!-- Тема применяется до первой отрисовки, чтобы не мигал экран -->
+    <script src="../../js/theme.js?v=4"></script>
+    <!-- Three.js из CDN: короткое имя 'three' и аддоны из examples/jsm -->
+    <script type="importmap">
+    {
+        "imports": {
+            "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
+            "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"
+        }
+    }
+    </script>
+    <link rel="stylesheet" href="style.css?v=5">
+</head>
+<body>
+
+    <canvas id="game"></canvas>
+
+    <div id="error" class="error hidden"></div>
+
+    <!-- Уведомления о достижениях -->
+    <div id="toasts" class="toasts" aria-live="polite"></div>
+
+    <!-- Игровой интерфейс -->
+    <div id="hud" class="hidden">
+        <div class="hud-top">
+            <div class="hud-chip"><span id="hud-score">0</span> очков</div>
+            <div class="hud-chip"><span id="hud-dist">0 м</span></div>
+            <button type="button" class="hud-btn" id="pause-btn" aria-label="Пауза">&#10074;&#10074;</button>
+        </div>
+
+        <div class="hud-speed"><span id="hud-speed">0</span><small>км/ч</small></div>
+
+        <div id="drift-label" class="drift-label hidden">ДРИФТ</div>
+
+        <canvas id="minimap" width="150" height="150"></canvas>
+
+        <!-- Экранное управление для телефонов -->
+        <div class="touch">
+            <div class="touch-group">
+                <button type="button" class="touch-btn" data-key="left">&#9664;</button>
+                <button type="button" class="touch-btn" data-key="right">&#9654;</button>
+                <button type="button" class="touch-btn" data-key="drift">Дрифт</button>
+            </div>
+            <div class="touch-group">
+                <button type="button" class="touch-btn" data-key="hand">Ручник</button>
+                <button type="button" class="touch-btn" data-key="down">Тормоз</button>
+                <button type="button" class="touch-btn" data-key="up">Газ</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Главное меню (гараж): высота чуть меньше экрана, середина прокручивается -->
+    <div id="garage" class="screen">
+        <div class="panel panel_garage">
+            <div class="panel-head">
+                <div>
+                    <h1>Городской дрифт</h1>
+                    <p class="subtitle">Выберите автомобиль и цвет</p>
+                </div>
+                <div class="panel-tools">
+                    <button type="button" class="theme-toggle" data-theme-toggle>
+                        <span class="theme-toggle_icon" aria-hidden="true"></span>
+                        <span class="theme-toggle_text">Светлая тема</span>
+                    </button>
+                </div>
+            </div>
+
+            <div class="garage-scroll">
+                <div id="car-list" class="car-list"></div>
+                <div id="colors" class="colors"></div>
+            </div>
+
+            <div class="garage-foot">
+                <div class="actions">
+                    <button type="button" class="btn" id="start-btn">Старт</button>
+                    <button type="button" class="btn btn-ghost" id="night-btn">Ночь: выкл</button>
+                    <button type="button" class="btn btn-ghost" id="settings-btn">Настройки</button>
+                    <button type="button" class="btn btn-ghost" id="ach-btn">Достижения</button>
+                </div>
+
+                <p class="best">Лучший результат: <span id="best">0</span></p>
+                <p class="hint">WASD или стрелки: движение · Shift: дрифт · Пробел: ручной тормоз · P или Esc: пауза</p>
+                <p class="actions"><a class="back-link" href="../../" data-home-section="projects">&larr; На главный сайт</a></p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Пауза -->
+    <div id="pause" class="screen hidden">
+        <div class="panel panel_small">
+            <h2>Пауза</h2>
+            <div class="actions actions_col">
+                <button type="button" class="btn" id="resume-btn">Продолжить</button>
+                <button type="button" class="btn btn-ghost" id="restart-btn">Заново</button>
+                <button type="button" class="btn btn-ghost" id="pause-night-btn">Ночь: выкл</button>
+                <button type="button" class="btn btn-ghost" id="pause-settings-btn">Настройки</button>
+                <button type="button" class="btn btn-ghost" id="pause-ach-btn">Достижения</button>
+                <button type="button" class="btn btn-ghost" id="sound-btn">Звук: вкл</button>
+                <button type="button" class="btn btn-ghost theme-toggle theme-toggle_wide" data-theme-toggle>
+                    <span class="theme-toggle_text">Светлая тема</span>
+                </button>
+                <button type="button" class="btn btn-ghost" id="to-garage-btn">В гараж</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Настройки: строятся из схемы в script.js -->
+    <div id="settings" class="screen settings hidden" role="dialog" aria-labelledby="settings-title">
+        <div class="panel panel_settings">
+            <div class="panel-head">
+                <h2 id="settings-title">Настройки</h2>
+                <div class="panel-tools">
+                    <button type="button" class="theme-toggle" data-theme-toggle>
+                        <span class="theme-toggle_icon" aria-hidden="true"></span>
+                        <span class="theme-toggle_text">Светлая тема</span>
+                    </button>
+                </div>
+            </div>
+            <div id="settings-body" class="settings-body"></div>
+            <div class="actions settings-foot">
+                <button type="button" class="btn btn-ghost" id="settings-reset">Сбросить</button>
+                <button type="button" class="btn" id="settings-close">Готово</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Достижения: карточки строятся в script.js -->
+    <div id="achievements" class="screen achievements hidden" role="dialog" aria-labelledby="ach-title">
+        <div class="panel panel_settings">
+            <div class="panel-head">
+                <div>
+                    <h2 id="ach-title">Достижения</h2>
+                    <p class="subtitle" id="ach-summary"></p>
+                </div>
+                <div class="panel-tools">
+                    <button type="button" class="theme-toggle" data-theme-toggle>
+                        <span class="theme-toggle_icon" aria-hidden="true"></span>
+                        <span class="theme-toggle_text">Светлая тема</span>
+                    </button>
+                </div>
+            </div>
+            <div id="ach-body" class="settings-body ach-grid"></div>
+            <div class="actions settings-foot">
+                <button type="button" class="btn btn-ghost" id="ach-reset">Сбросить прогресс</button>
+                <button type="button" class="btn" id="ach-close">Готово</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Предупреждение для телефонов и планшетов -->
+    <div id="warn" class="screen warn hidden" role="alertdialog" aria-labelledby="warn-title">
+        <div class="panel panel_small">
+            <h2 id="warn-title">Лучше на компьютере</h2>
+            <p class="warn-text">Игра рассчитана на клавиатуру. На телефоне управление экранными кнопками работает, но точность и обзор заметно хуже. Для полного опыта откройте игру на компьютере или поверните телефон горизонтально.</p>
+            <div class="actions">
+                <button type="button" class="btn" id="warn-ok">Всё равно играть</button>
+            </div>
+        </div>
+    </div>
+
+    <script type="module" src="script.js?v=4"></script>
+</body>
+</html>

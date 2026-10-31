@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300" width="400" height="300">
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#060a18"/>
+      <stop offset="1" stop-color="#14203a"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#00e5ff" stop-opacity="0.45"/>
+      <stop offset="1" stop-color="#00e5ff" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="400" height="300" fill="url(#sky)"/>
+  <!-- Дорога и разметка -->
+  <rect x="0" y="0" width="400" height="300" fill="#1a1c21"/>
+  <rect x="150" y="0" width="100" height="300" fill="#2a2c31"/>
+  <rect x="0" y="120" width="400" height="60" fill="#2a2c31"/>
+  <g fill="#f2f2f2">
+    <rect x="197" y="0" width="6" height="40"/>
+    <rect x="197" y="60" width="6" height="40"/>
+    <rect x="197" y="180" width="6" height="40"/>
+    <rect x="197" y="240" width="6" height="40"/>
+    <rect x="0" y="146" width="40" height="6"/>
+    <rect x="80" y="146" width="40" height="6"/>
+    <rect x="280" y="146" width="40" height="6"/>
+    <rect x="360" y="146" width="40" height="6"/>
+  </g>
+  <!-- Неоновые здания по краям -->
+  <rect x="20" y="30" width="60" height="70" fill="#3d4a5c"/>
+  <rect x="30" y="40" width="10" height="10" fill="#ffe600"/>
+  <rect x="60" y="62" width="8" height="8" fill="#ff2d95"/>
+  <rect x="300" y="200" width="70" height="80" fill="#5b6b7f"/>
+  <rect x="312" y="212" width="8" height="8" fill="#00e5ff"/>
+  <!-- Свет фонарей и фар -->
+  <circle cx="200" cy="150" r="120" fill="url(#glow)"/>
+  <!-- Машина с фарами -->
+  <g transform="translate(200 150)">
+    <rect x="-20" y="-34" width="40" height="68" rx="8" fill="#e53935"/>
+    <rect x="-14" y="-14" width="28" height="22" rx="4" fill="#14202b"/>
+    <rect x="-16" y="-38" width="8" height="5" fill="#fff3c4"/>
+    <rect x="8" y="-38" width="8" height="5" fill="#fff3c4"/>
+    <rect x="-16" y="32" width="8" height="5" fill="#ff1a1a"/>
+    <rect x="8" y="32" width="8" height="5" fill="#ff1a1a"/>
+  </g>
+  <!-- Следы дрифта -->
+  <path d="M170 210 Q200 190 230 210" fill="none" stroke="#cfd8dc" stroke-opacity="0.35" stroke-width="6" stroke-linecap="round"/>
+  <path d="M166 200 Q200 180 234 200" fill="none" stroke="#cfd8dc" stroke-opacity="0.2" stroke-width="4" stroke-linecap="round"/>
+  <text x="200" y="285" text-anchor="middle" font-family="Arial, sans-serif" font-size="16" fill="#00e5ff">Городской дрифт</text>
+</svg>

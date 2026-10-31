@@ -6,7 +6,8 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>pizzashop</title>
     <link rel="shortcut icon" href="./src/img/logo_pizza.svg">
-    <link rel="stylesheet" href="./css/main.css">
+    <script src="../../js/theme.js?v=4"></script>
+    <link rel="stylesheet" href="./css/main.css?v=4">
 </head>
 
 <body>
@@ -16,16 +17,30 @@
         <!-- Шапка сайта -->
         <header class="header">
             <div class="header-body">
-                <a href="#header" class="logo">pizzashop</a>
+                <div class="header-start">
+                    <a href="../../" data-home-section="projects" class="back" aria-label="Вернуться на главный сайт" title="Вернуться на главный сайт">
+                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 -960 960 960" aria-hidden="true"><path d="M560-240 320-480l240-240 56 56-184 184 184 184-56 56Z"/></svg>
+                    </a>
+                    <a href="#home" class="logo">pizzashop</a>
+                </div>
                 <div class="header-actions">
-                    <a href="#" class="log-in">Войти</a>
-                    <a href="#" class="order"><img src="./src/img/shopping_bag.svg"></a>
+                    <button type="button" class="theme-toggle" data-theme-toggle>
+                        <span class="theme-toggle_icon" aria-hidden="true"></span>
+                        <span class="theme-toggle_text">Светлая тема</span>
+                    </button>
+                    <div class="city">
+                        <button type="button" class="city-btn" aria-haspopup="listbox" aria-expanded="false">
+                            <span class="city-btn_name">Ташкент</span>
+                            <span class="city-btn_arrow"></span>
+                        </button>
+                        <ul class="city-list" role="listbox"></ul>
+                    </div>
+                    <button type="button" class="log-in" data-open-auth>Войти</button>
+                    <button type="button" class="order" data-open-cart aria-label="Корзина"><img src="./src/img/shopping_bag.svg" alt=""><span class="order-count" hidden>0</span></button>
                 </div>
             </div>
         </header>
 
-        <!-- Отступ шапки -->
-	    <div id="header-margin"></div>
 
         <div class="content">
             
@@ -47,15 +62,23 @@
             </section>
 
             <section id="menu">
+                <div class="delivery">
+                    <div class="delivery-switch">
+                        <button type="button" class="delivery-switch_item active" data-method="delivery">Доставка</button>
+                        <button type="button" class="delivery-switch_item" data-method="pickup">Самовывоз</button>
+                    </div>
+                    <div class="delivery-info"></div>
+                </div>
+
                 <div class="menu-title">Меню</div>
                 <div class="menu-nav">
-                    <div  onclick="selectCategory('setsCategory')" class="menu-nav_item active">Сеты</div>
-                    <div  onclick="selectCategory('pizzaCategory')" class="menu-nav_item">Пицца</div>
-                    <div  onclick="selectCategory('snacksCategory')" class="menu-nav_item">Закуски</div>
-                    <div  onclick="selectCategory('drinksCategory')" class="menu-nav_item">Напитки</div>
-                    <div  onclick="selectCategory('saladsCategory')" class="menu-nav_item">Салаты</div>
-                    <div  onclick="selectCategory('dessertsCategory')" class="menu-nav_item">Десерты</div>
-                    <div  onclick="selectCategory('saucesCategory')" class="menu-nav_item">Соусы</div>
+                    <button type="button" class="menu-nav_item active" data-category="setsCategory">Сеты</button>
+                    <button type="button" class="menu-nav_item" data-category="pizzaCategory">Пицца</button>
+                    <button type="button" class="menu-nav_item" data-category="snacksCategory">Закуски</button>
+                    <button type="button" class="menu-nav_item" data-category="drinksCategory">Напитки</button>
+                    <button type="button" class="menu-nav_item" data-category="saladsCategory">Салаты</button>
+                    <button type="button" class="menu-nav_item" data-category="dessertsCategory">Десерты</button>
+                    <button type="button" class="menu-nav_item" data-category="saucesCategory">Соусы</button>
                 </div>
 
                 <div id="setsCategory" class="menu-list active"></div>
@@ -69,8 +92,6 @@
 
         </div>
 
-        <!-- Отступ футера -->
-        <div id="footer-margin"></div>
 
         <footer id="footer">
             <div class="footer-body">
@@ -94,16 +115,135 @@
 
     </div>
 
-    <!-- Модальное окно входа -->
-    <div class="login active">
-        <div class="login-body">
-            <div class="login-body_number"></div>
-            <div class="login-body_sms"></div>
+        <!-- Модальное окно входа и регистрации -->
+    <div class="modal" id="auth" aria-hidden="true">
+        <div class="modal-backdrop" data-close></div>
+
+        <div class="modal-box" role="dialog" aria-modal="true" aria-labelledby="auth-title">
+            <button type="button" class="modal-close" data-close aria-label="Закрыть">&times;</button>
+
+            <div class="auth-tabs">
+                <button type="button" class="auth-tab active" data-mode="login">Вход</button>
+                <button type="button" class="auth-tab" data-mode="register">Регистрация</button>
+            </div>
+
+            <h2 id="auth-title" class="auth-title">Вход в аккаунт</h2>
+
+            <!-- Форма входа -->
+            <form id="login-form" class="auth-form" novalidate>
+                <div class="field">
+                    <label class="field-label" for="login-identifier">Телефон или email</label>
+                    <input class="field-input" id="login-identifier" name="identifier" type="text" autocomplete="username"
+                        inputmode="text" placeholder="+998 90 123 45 67" data-rule="identifier" maxlength="254">
+                    <span class="field-error" aria-live="polite"></span>
+                </div>
+
+                <div class="field">
+                    <label class="field-label" for="login-password">Пароль</label>
+                    <div class="field-control">
+                        <input class="field-input" id="login-password" name="password" type="password" autocomplete="current-password"
+                            placeholder="Введите пароль" data-rule="loginPassword" maxlength="64">
+                        <button type="button" class="field-toggle" data-toggle="login-password" aria-label="Показать пароль">Показать</button>
+                    </div>
+                    <span class="field-error" aria-live="polite"></span>
+                </div>
+
+                <button type="submit" class="auth-submit">Войти</button>
+
+                <p class="auth-switch">Нет аккаунта? <button type="button" class="auth-link" data-switch="register">Зарегистрироваться</button></p>
+                <p class="auth-notice" aria-live="polite"></p>
+            </form>
+
+            <!-- Форма регистрации -->
+            <form id="register-form" class="auth-form" novalidate hidden>
+                <div class="field">
+                    <label class="field-label" for="register-name">Имя</label>
+                    <input class="field-input" id="register-name" name="name" type="text" autocomplete="given-name"
+                        placeholder="Например, Одил" data-rule="name" maxlength="40">
+                    <span class="field-error" aria-live="polite"></span>
+                </div>
+
+                <div class="field">
+                    <label class="field-label" for="register-phone">Телефон</label>
+                    <input class="field-input" id="register-phone" name="phone" type="tel" autocomplete="tel"
+                        inputmode="tel" placeholder="+998 90 123 45 67" data-rule="phone" data-mask="phone" maxlength="17">
+                    <span class="field-error" aria-live="polite"></span>
+                </div>
+
+                <div class="field">
+                    <label class="field-label" for="register-email">Email</label>
+                    <input class="field-input" id="register-email" name="email" type="email" autocomplete="email"
+                        placeholder="name@example.com" data-rule="email" maxlength="254">
+                    <span class="field-error" aria-live="polite"></span>
+                </div>
+
+                <div class="field">
+                    <label class="field-label" for="register-password">Пароль</label>
+                    <div class="field-control">
+                        <input class="field-input" id="register-password" name="password" type="password" autocomplete="new-password"
+                            placeholder="Минимум 8 символов" data-rule="password" maxlength="64">
+                        <button type="button" class="field-toggle" data-toggle="register-password" aria-label="Показать пароль">Показать</button>
+                    </div>
+                    <div class="strength" data-level="0" aria-hidden="true"><span></span><span></span><span></span></div>
+                    <span class="field-error" aria-live="polite"></span>
+                </div>
+
+                <div class="field">
+                    <label class="field-label" for="register-confirm">Повторите пароль</label>
+                    <input class="field-input" id="register-confirm" name="confirm" type="password" autocomplete="new-password"
+                        placeholder="Повторите пароль" data-rule="confirm" maxlength="64">
+                    <span class="field-error" aria-live="polite"></span>
+                </div>
+
+                <label class="field-check">
+                    <input type="checkbox" name="consent" data-rule="consent">
+                    <span>Я согласен с условиями использования и политикой конфиденциальности</span>
+                </label>
+                <span class="field-error field-error_block" aria-live="polite"></span>
+
+                <button type="submit" class="auth-submit">Создать аккаунт</button>
+
+                <p class="auth-switch">Уже есть аккаунт? <button type="button" class="auth-link" data-switch="login">Войти</button></p>
+                <p class="auth-notice" aria-live="polite"></p>
+            </form>
         </div>
     </div>
     
     
-    <script src="./js/main.js"></script>
+    <!-- Окно товара -->
+    <div class="modal" id="product-modal" aria-hidden="true">
+        <div class="modal-backdrop" data-close></div>
+        <div class="modal-box modal-box_wide" role="dialog" aria-modal="true">
+            <button type="button" class="modal-close" data-close aria-label="Закрыть">&times;</button>
+            <div class="product-body"></div>
+            <div class="product-footer">
+                <div class="product-total"></div>
+                <button type="button" class="auth-submit product-submit">В корзину</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Окно корзины -->
+    <div class="modal" id="cart-modal" aria-hidden="true">
+        <div class="modal-backdrop" data-close></div>
+        <div class="modal-box" role="dialog" aria-modal="true" aria-labelledby="cart-title">
+            <button type="button" class="modal-close" data-close aria-label="Закрыть">&times;</button>
+            <h2 id="cart-title" class="auth-title">Корзина</h2>
+            <div class="cart-list"></div>
+            <div class="cart-footer">
+                <div class="cart-total-row">
+                    <span>Итого</span>
+                    <span class="cart-total"></span>
+                </div>
+                <button type="button" class="auth-submit cart-checkout">Оформить заказ</button>
+                <p class="auth-notice" aria-live="polite"></p>
+            </div>
+        </div>
+    </div>
+
+    <script src="./js/main.js?v=3"></script>
+    <script src="./js/auth.js?v=3"></script>
+    <script src="./js/shop.js?v=3"></script>
 
 </body>
 

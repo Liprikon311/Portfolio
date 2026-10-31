@@ -64,7 +64,10 @@ const rules = {
 
   loginPassword: value => (value ? '' : 'Введите пароль'),
 
-  confirm: value => (value === registerPassword.value ? '' : 'Пароли не совпадают'),
+  confirm: value => {
+    if (!value) return 'Повторите пароль';
+    return value === registerPassword.value ? '' : 'Пароли не совпадают';
+  },
 
   consent: (checked) => (checked ? '' : 'Нужно согласие с условиями')
 };

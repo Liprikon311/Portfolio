@@ -679,6 +679,11 @@ body.touch .hud-speed {
     .setting-control {
         justify-content: flex-start;
     }
+
+    /* Подсказка по клавиатуре на телефоне не нужна: освобождаем место под список машин */
+    .hint {
+        display: none;
+    }
 }
 
 /* ===== Достижения ===== */

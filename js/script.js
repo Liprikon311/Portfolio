@@ -1,80 +1,96 @@
-let burger        = document.querySelector('.burger'),
-    navbar        = document.querySelector('.navbar'),
-    navbarItems   = document.querySelectorAll('.navbar-item'),
-    navbarElems   = document.querySelectorAll('.navbar-elem'),
-    navbarLinks   = document.querySelectorAll('.navbar-link'),
-    sections      = document.querySelectorAll('section'),
-    homeInt       = document.querySelector('.home-int'),
-    homeBtn       = document.querySelector('.home-button'),
-    aboutTeqItems = document.querySelectorAll('.about-teq_item');
+const burger = document.querySelector('.burger'),
+    navbar = document.querySelector('.navbar'),
+    overlay = document.querySelector('.overlay'),
+    navLinks = document.querySelectorAll('.navbar-link'),
+    sections = document.querySelectorAll('section');
 
 
 /* Начало скриптов бургер-меню */
+function setMenu(open) {
+    burger.classList.toggle('active', open);
+    navbar.classList.toggle('active', open);
+    overlay.classList.toggle('active', open);
+    document.body.classList.toggle('lock', open);
+}
+
 burger.addEventListener('click', () => {
-    burger.classList.toggle('active');
-    navbar.classList.toggle('active');
+    setMenu(!navbar.classList.contains('active'));
 });
+
+overlay.addEventListener('click', () => setMenu(false));
 /* Конец скриптов бургер-меню */
 
 
 
-/* Начало скриптов навигационной панели */
-navbarItems.forEach(link => {
-    let hoverDiv = link.querySelector('.navbar-hover');
-    link.addEventListener('mouseover', () => {
-        hoverDiv.classList.add('active');
+/* Начало скриптов переключения секций */
+function showSection(id) {
+    sections.forEach(section => section.classList.toggle('visible', section.id === id));
+    navLinks.forEach(link => link.classList.toggle('active', link.getAttribute('href') === `#${id}`));
+    setMenu(false);
+}
+
+// Все ссылки-якоря переключают секции, страница не прокручивается и хэш в URL не появляется
+document.querySelectorAll('a[href^="#"]').forEach(link => {
+    link.addEventListener('click', e => {
+        e.preventDefault();
+        showSection(link.getAttribute('href').slice(1));
     });
-    link.addEventListener('mouseout', () => {
-        hoverDiv.classList.remove('active');
+});
+/* Конец скриптов переключения секций */
+
+
+
+/* Начало скриптов карусели проектов (на телефонах) */
+const projectsList = document.querySelector('.projects-list'),
+    projectsItems = document.querySelectorAll('.projects-item'),
+    projectsDots = document.querySelector('.projects-dots');
+
+projectsItems.forEach((item, index) => {
+    const dot = document.createElement('button');
+    dot.className = 'projects-dot';
+    dot.setAttribute('aria-label', `Проект ${index + 1}`);
+    dot.addEventListener('click', () => {
+        item.scrollIntoView({ behavior: 'smooth', inline: 'center', block: 'nearest' });
+    });
+    projectsDots.appendChild(dot);
+});
+
+// Точка подсвечивается для карточки, ближайшей к центру списка
+projectsList.addEventListener('scroll', () => {
+    const listRect = projectsList.getBoundingClientRect();
+    const listCenter = listRect.left + listRect.width / 2;
+    let nearest = 0;
+    let minDistance = Infinity;
+
+    projectsItems.forEach((item, index) => {
+        const rect = item.getBoundingClientRect();
+        const distance = Math.abs(rect.left + rect.width / 2 - listCenter);
+        if (distance < minDistance) {
+            minDistance = distance;
+            nearest = index;
+        }
+    });
+
+    projectsDots.querySelectorAll('.projects-dot').forEach((dot, index) => {
+        dot.classList.toggle('active', index === nearest);
     });
 });
 
-navbarElems.forEach(link => {
-    let hoverDiv = link.querySelector('.navbar-hover');
-    link.addEventListener('mouseover', () => {
-        hoverDiv.classList.add('active');
-    });
-    link.addEventListener('mouseout', () => {
-        hoverDiv.classList.remove('active');
-    });
-});
-
-navbarLinks.forEach(function (link, sectionIndex) {
-    link.addEventListener('click', () => {
-        navbarLinks.forEach(navLink => {navLink.classList.remove('active')});
-        sections.forEach(section => {section.classList.remove('visible')});
-        link.classList.add('active');
-        sections[sectionIndex].classList.add('visible');
-    });
-});
-
-homeInt.addEventListener('click', () => {
-    navbarLinks.forEach(navLink => {navLink.classList.remove('active')});
-    sections.forEach(section => {section.classList.remove('visible')});
-    navbarLinks[1].classList.add('active');
-    sections[1].classList.add('visible');
-});
-
-homeBtn.addEventListener('click', () => {
-    navbarLinks.forEach(navLink => {navLink.classList.remove('active')});
-    sections.forEach(section => {section.classList.remove('visible')});
-    navbarLinks[2].classList.add('active');
-    sections[2].classList.add('visible');
-});
-/* Конец скриптов навигационной панели */
+projectsDots.querySelector('.projects-dot').classList.add('active');
+/* Конец скриптов карусели проектов */
 
 
 
-/* Начало скриптов для секции о себе */
-aboutTeqItems.forEach(item => {
-    item.addEventListener('mousedown', () => {
-        item.classList.add('clicked');
-    });
-    item.addEventListener('mouseout', () => {
-        item.classList.remove('clicked');
-    });
-    item.addEventListener('mouseup', () => {
-        item.classList.remove('clicked');
-    });
-});
-/* Конец скриптов для секции о себе */
+/* Начало открытия секции после выхода с дочернего сайта */
+const startSection = document.documentElement.dataset.start;
+if (startSection && document.getElementById(startSection)?.tagName === "SECTION") {
+    showSection(startSection);
+}
+// Снимаем стартовый атрибут после отрисовки: дальше переходы снова работают
+requestAnimationFrame(() => requestAnimationFrame(() => delete document.documentElement.dataset.start));
+/* Конец открытия секции после выхода с дочернего сайта */
+
+/* Убираем index.html из адреса, если страницу открыли напрямую по этому имени */
+if (/\/index\.html$/.test(window.location.pathname)) {
+    history.replaceState(null, '', window.location.pathname.replace(/index\.html$/, '') + window.location.search + window.location.hash);
+}

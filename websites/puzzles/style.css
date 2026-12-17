@@ -1,6 +1,7 @@
 /* ===== Переменные темы ===== */
 :root {
     --accent: #a78bfa;
+    --cursor-color: var(--accent);
     --accent-2: #7c3aed;
     --on-accent: #14092b;
 

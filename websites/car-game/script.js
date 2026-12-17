@@ -1883,6 +1883,8 @@ function showScreens() {
     $('pause').classList.toggle('hidden', state !== 'paused' || settingsOpen || achOpen);
     $('settings').classList.toggle('hidden', !settingsOpen);
     $('achievements').classList.toggle('hidden', !achOpen);
+    // Круг за курсором (js/cursor.js) прячем на время заезда, в меню и на паузе он виден
+    document.documentElement.classList.toggle('cursor-dot-off', state === 'playing');
     applyAudioState();
 }
 

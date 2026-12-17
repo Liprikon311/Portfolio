@@ -2,6 +2,7 @@
 :root {
   --gutter: 15%;
   --gradient: linear-gradient(to right, #FF9100, #FF3C00);
+  --cursor-color: #FF9100;
 
   /* Тёмная тема (по умолчанию) */
   --c-bg: linear-gradient(to right, #200b00, #250b00);
@@ -19,6 +20,7 @@
 /* Светлая тема: меняем только переменные */
 html[data-theme="light"] {
   --c-bg: linear-gradient(to right, #ffe8d3, #ffdcc0);
+  --cursor-color: #FF3C00;
   --c-text: #2a1408;
   --c-text-2: #3a2418;
   --c-muted: #7a6050;

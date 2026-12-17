@@ -3,6 +3,7 @@
   --color-primary: #212121;
   --color-secondary: #181818;
   --color-accent: #00ff00;
+  --cursor-color: var(--color-accent);
   --color-hover: #303030;
   --logo-bg: #000;
   --text-main: #fff;

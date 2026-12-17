@@ -784,18 +784,28 @@ section.visible {
 }
 
 @media (max-width: 1024px) {
+  :root {
+    /* Ширина выезжающего меню: 240px, на узких телефонах не больше 75% экрана */
+    --menu-width: min(240px, 75vw);
+    /* Ширина пункта: иконка 20px + отступ + самая длинная подпись («Светлая тема») */
+    --menu-gap: 16px;
+    --menu-item: 140px;
+    --menu-indent: calc((var(--menu-width) - var(--menu-item)) / 2);
+  }
+
   .burger {
     display: flex;
   }
 
+  /* Крестик стоит справа от открытой панели */
   .burger.active {
-    left: calc(50% + 25px);
+    left: calc(var(--menu-width) + 20px);
   }
 
   /* Панель выезжает слева, поверх затемненной области */
   /* Выше оверлея (9), ниже бургера (11) */
   .navbar {
-    width: 50%;
+    width: var(--menu-width);
     z-index: 10;
     translate: -100% 0;
     transition: translate 0.3s;
@@ -805,17 +815,19 @@ section.visible {
     translate: 0 0;
   }
 
-  /* Иконка слева, подпись справа от нее */
+  /* Иконка слева, подпись справа от нее. Пункты стоят общим столбцом по центру панели:
+     одинаковый отступ слева, рассчитанный по ширине самого длинного пункта */
   .navbar li a,
   .navbar li button {
     width: 100%;
     justify-content: flex-start;
+    padding-left: var(--menu-indent);
   }
 
   .navbar.active .navbar-hover {
     opacity: 1;
     visibility: visible;
-    left: 60px;
+    left: calc(var(--menu-indent) + 20px + var(--menu-gap));
     padding: 0;
     font-size: 16px;
     background: transparent;

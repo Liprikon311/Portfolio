@@ -1,7 +1,5 @@
-RewriteEngine On
-RewriteCond %{REQUEST_FILENAME} !-f
-RewriteCond %{REQUEST_FILENAME} !-d
-RewriteRule ^ index.html [L]
+# Несуществующие адреса: отдельная страница ошибки с кодом 404
+ErrorDocument 404 /404.html
 # HTML всегда перепроверяется у сервера: так новые версии стилей и скриптов (?v=) подхватываются сразу
 <IfModule mod_headers.c>
     <FilesMatch "\.html$">

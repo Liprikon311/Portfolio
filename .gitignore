@@ -1,0 +1,5 @@
+# Личные настройки Claude Code для этого проекта
+.claude/settings.local.json
+
+# Личные настройки редактора
+.vscode/

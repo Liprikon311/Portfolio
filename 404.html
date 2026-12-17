@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<meta name="robots" content="noindex">
+	<title>404 — Страница не найдена</title>
+	<!-- Отдельная страница ошибки: без стилей и скриптов основного сайта.
+	     Сервер отдаёт её по любому адресу, поэтому все ссылки абсолютные (от корня). -->
+	<style>
+		:root {
+			--bg: #1c1c1c;
+			--text: #f2f2f2;
+			--muted: #9a9a9a;
+			--line: #3a3a3a;
+			--link: #f2f2f2;
+			color-scheme: dark light;
+		}
+
+		@media (prefers-color-scheme: light) {
+			:root {
+				--bg: #f5f5f5;
+				--text: #1a1a1a;
+				--muted: #5c5c5c;
+				--line: #d0d0d0;
+				--link: #1a1a1a;
+			}
+		}
+
+		* {
+			box-sizing: border-box;
+		}
+
+		body {
+			margin: 0;
+			min-height: 100vh;
+			display: flex;
+			align-items: center;
+			justify-content: center;
+			padding: 24px;
+			background: var(--bg);
+			color: var(--text);
+			font-family: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+			line-height: 1.5;
+		}
+
+		main {
+			max-width: 520px;
+			width: 100%;
+		}
+
+		.code {
+			margin: 0;
+			font-size: clamp(64px, 18vw, 120px);
+			font-weight: 700;
+			line-height: 1;
+			letter-spacing: -0.04em;
+		}
+
+		h1 {
+			margin: 12px 0 16px;
+			font-size: 24px;
+			font-weight: 600;
+		}
+
+		p {
+			margin: 0 0 12px;
+			color: var(--muted);
+		}
+
+		.path {
+			padding: 2px 6px;
+			border: 1px solid var(--line);
+			border-radius: 4px;
+			color: var(--text);
+			font-family: ui-monospace, Consolas, monospace;
+			font-size: 0.9em;
+			word-break: break-all;
+		}
+
+		ul {
+			margin: 0 0 28px;
+			padding-left: 20px;
+			color: var(--muted);
+		}
+
+		li {
+			margin-bottom: 4px;
+		}
+
+		a {
+			display: inline-block;
+			padding: 10px 20px;
+			border: 1px solid var(--link);
+			border-radius: 6px;
+			color: var(--link);
+			text-decoration: none;
+			font-weight: 600;
+		}
+
+		a:hover,
+		a:focus-visible {
+			background: var(--link);
+			color: var(--bg);
+		}
+	</style>
+</head>
+<body>
+	<main>
+		<p class="code">404</p>
+		<h1>Страница не найдена</h1>
+		<p id="requested">Страницы по этому адресу не существует.</p>
+		<p>Скорее всего, это произошло по одной из причин:</p>
+		<ul>
+			<li>в адресе опечатка;</li>
+			<li>страница была удалена или перемещена;</li>
+			<li>ссылка, по которой вы перешли, устарела.</li>
+		</ul>
+		<a href="/">На главную</a>
+	</main>
+	<script>
+		// Показываем, какой адрес не найден (textContent — без вставки HTML из адреса)
+		(function () {
+			var path;
+			try {
+				path = decodeURI(location.pathname);
+			} catch (e) {
+				path = location.pathname;
+			}
+			var el = document.getElementById('requested');
+			var code = document.createElement('span');
+			code.className = 'path';
+			code.textContent = path;
+			el.textContent = 'Страницы по адресу ';
+			el.appendChild(code);
+			el.appendChild(document.createTextNode(' не существует.'));
+		})();
+	</script>
+</body>
+</html>

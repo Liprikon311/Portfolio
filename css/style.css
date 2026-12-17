@@ -679,6 +679,8 @@ section.visible {
   padding: clamp(60px, 9vh, 140px) clamp(40px, 20vw, 300px) 60px;
   display: flex;
   flex-direction: column;
+  /* Пока карточки помещаются, заголовок и карточки стоят по центру экрана */
+  justify-content: center;
   overflow: hidden;
 }
 
@@ -691,8 +693,12 @@ section.visible {
 
 /* Обёртка списка: не прокручивается, к ней привязана стрелка-индикатор справа */
 .experience-body {
-  flex: 1;
+  /* По размеру содержимого, но не выше свободного места: мало карточек — блок по центру,
+     много — растягивается до низа и прокручивается */
+  flex: 0 1 auto;
   min-height: 0;
+  display: flex;
+  flex-direction: column;
   position: relative;
   width: 100%;
   max-width: 784px;
@@ -700,7 +706,8 @@ section.visible {
 }
 
 .experience-jobs {
-  height: 100%;
+  flex: 0 1 auto;
+  min-height: 0;
   overflow-y: auto;
   overscroll-behavior: contain;
   display: flex;
@@ -709,10 +716,20 @@ section.visible {
   --job-gap: 70px;
   gap: var(--job-gap);
   /* Отступы, чтобы тень и полоса карточек не обрезались краями области */
-  padding: 10px 12px 60px;
-  /* Плавное затухание сверху и снизу: видно, что карточки продолжаются */
-  -webkit-mask-image: linear-gradient(to bottom, transparent 0, #000 10px, #000 calc(100% - 60px), transparent 100%);
-  mask-image: linear-gradient(to bottom, transparent 0, #000 10px, #000 calc(100% - 60px), transparent 100%);
+  padding: 10px 12px;
+  /* Затухание у края, за которым есть ещё карточки (классы ставит скрипт) */
+  --fade-top: 0px;
+  --fade-bottom: 0px;
+  -webkit-mask-image: linear-gradient(to bottom, transparent 0, #000 var(--fade-top), #000 calc(100% - var(--fade-bottom)), transparent 100%);
+  mask-image: linear-gradient(to bottom, transparent 0, #000 var(--fade-top), #000 calc(100% - var(--fade-bottom)), transparent 100%);
+}
+
+.experience-jobs.fade-top {
+  --fade-top: 40px;
+}
+
+.experience-jobs.fade-bottom {
+  --fade-bottom: 60px;
 }
 
 /* Стрелка вниз справа от карточек. Длина растёт с прокруткой: --p от 0 (начало) до 1 (конец).
@@ -724,7 +741,7 @@ section.visible {
   top: 10px;
   left: calc(100% + 14px);
   width: 2px;
-  height: calc(var(--min) + (100% - 70px - var(--min)) * var(--p));
+  height: calc(var(--min) + (100% - 20px - var(--min)) * var(--p));
   background: var(--color-accent);
   border-radius: 2px;
   opacity: 0;

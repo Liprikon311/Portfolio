@@ -75,6 +75,9 @@ function updateExperienceProgress() {
     experienceProgress.classList.toggle('is-active', max > 1);
     const p = max > 1 ? Math.min(experienceJobs.scrollTop / max, 1) : 0;
     experienceProgress.style.setProperty('--p', p.toFixed(4));
+    // Затухание только у того края, за которым ещё есть карточки
+    experienceJobs.classList.toggle('fade-top', max > 1 && experienceJobs.scrollTop > 1);
+    experienceJobs.classList.toggle('fade-bottom', max > 1 && experienceJobs.scrollTop < max - 1);
 }
 
 experienceJobs.addEventListener('scroll', updateExperienceProgress, { passive: true });

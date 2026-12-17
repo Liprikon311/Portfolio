@@ -672,6 +672,214 @@ section.visible {
 
 
 
+/* ===== Секция «Опыт работы» ===== */
+/* Заголовок сверху, под ним до низа экрана — область с карточками, которая прокручивается сама */
+#experience {
+  /* Заголовок выше, чем в других секциях; низ области с карточками на уровне надписи «</body>» */
+  padding: clamp(60px, 9vh, 140px) clamp(40px, 20vw, 300px) 60px;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.experience-title {
+  flex: none;
+  font-size: 36px;
+  text-align: center;
+  margin-bottom: 20px;
+}
+
+/* Обёртка списка: не прокручивается, к ней привязана стрелка-индикатор справа */
+.experience-body {
+  flex: 1;
+  min-height: 0;
+  position: relative;
+  width: 100%;
+  max-width: 784px;
+  margin: 0 auto;
+}
+
+.experience-jobs {
+  height: 100%;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  display: flex;
+  flex-direction: column;
+  /* Зазор между карточками: в нём стоит соединитель (см. .experience-item + .experience-item) */
+  --job-gap: 70px;
+  gap: var(--job-gap);
+  /* Отступы, чтобы тень и полоса карточек не обрезались краями области */
+  padding: 10px 12px 60px;
+  /* Плавное затухание сверху и снизу: видно, что карточки продолжаются */
+  -webkit-mask-image: linear-gradient(to bottom, transparent 0, #000 10px, #000 calc(100% - 60px), transparent 100%);
+  mask-image: linear-gradient(to bottom, transparent 0, #000 10px, #000 calc(100% - 60px), transparent 100%);
+}
+
+/* Стрелка вниз справа от карточек. Длина растёт с прокруткой: --p от 0 (начало) до 1 (конец).
+   Показывается, только когда список можно прокрутить (класс is-active ставит скрипт) */
+.experience-progress {
+  --p: 0;
+  --min: 28px;
+  position: absolute;
+  top: 10px;
+  left: calc(100% + 14px);
+  width: 2px;
+  height: calc(var(--min) + (100% - 70px - var(--min)) * var(--p));
+  background: var(--color-accent);
+  border-radius: 2px;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.3s, visibility 0.3s;
+  pointer-events: none;
+}
+
+.experience-progress.is-active {
+  opacity: 1;
+  visibility: visible;
+}
+
+/* Наконечник стрелки: уголок из двух рамок, повёрнутый вниз */
+.experience-progress::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  bottom: 1px;
+  width: 10px;
+  height: 10px;
+  border-right: 2px solid var(--color-accent);
+  border-bottom: 2px solid var(--color-accent);
+  translate: -50% 0;
+  rotate: 45deg;
+}
+
+/* Карточка места работы: акцентная полоса слева, как у плашки в проектах */
+.experience-item {
+  flex: none;
+  width: 100%;
+  max-width: 760px;
+  margin: 0 auto;
+  padding: 28px 32px;
+  background: var(--color-secondary);
+  border: 1px solid var(--color-hover);
+  border-left: 4px solid var(--color-accent);
+  border-radius: 15px;
+  box-shadow: 5px 5px 10px var(--color-secondary);
+  position: relative;
+}
+
+/* Соединитель между карточками: два кольца и линия между ними.
+   Есть только у второй и следующих карточек, поэтому при одной карточке его не видно.
+   Форма задана SVG-маской, цвет — акцентный, меняется вместе с темой */
+.experience-item + .experience-item::before {
+  content: "";
+  position: absolute;
+  left: 50%;
+  bottom: 100%;
+  width: 14px;
+  height: calc(var(--job-gap) - 20px);
+  margin-bottom: 10px;
+  translate: -50% 0;
+  background: var(--color-accent);
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 14 50' preserveAspectRatio='none'%3E%3Cg fill='none' stroke='%23000' stroke-width='2'%3E%3Ccircle cx='7' cy='7' r='5'/%3E%3Ccircle cx='7' cy='43' r='5'/%3E%3Cpath d='M7 12V38'/%3E%3C/g%3E%3C/svg%3E") center / 100% 100% no-repeat;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 14 50' preserveAspectRatio='none'%3E%3Cg fill='none' stroke='%23000' stroke-width='2'%3E%3Ccircle cx='7' cy='7' r='5'/%3E%3Ccircle cx='7' cy='43' r='5'/%3E%3Cpath d='M7 12V38'/%3E%3C/g%3E%3C/svg%3E") center / 100% 100% no-repeat;
+}
+
+.experience-head {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 6px 20px;
+}
+
+.experience-role {
+  font-size: 26px;
+}
+
+.experience-period {
+  font-size: 15px;
+  color: var(--text-muted);
+  text-align: right;
+}
+
+/* Стаж считает скрипт; пока он пустой, разделитель не показываем */
+.experience-duration:not(:empty)::before {
+  content: "· ";
+}
+
+.experience-duration {
+  color: var(--color-accent);
+  white-space: nowrap;
+}
+
+.experience-company {
+  margin-top: 8px;
+  font-size: 19px;
+  font-weight: bold;
+}
+
+.experience-company a {
+  color: var(--color-accent);
+}
+
+@media (hover: hover) {
+  .experience-company a:hover {
+    text-decoration: underline;
+  }
+}
+
+.experience-city {
+  font-weight: normal;
+  color: var(--text-muted);
+}
+
+.experience-meta {
+  margin-top: 4px;
+  font-size: 15px;
+  color: var(--text-muted);
+}
+
+.experience-list {
+  margin-top: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  font-size: 17px;
+  line-height: 1.4;
+}
+
+/* Маркер — короткая акцентная черта, как в резюме */
+.experience-list li {
+  position: relative;
+  padding-left: 24px;
+}
+
+.experience-list li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0.7em;
+  width: 12px;
+  height: 2px;
+  background: var(--color-accent);
+}
+
+.experience-tags {
+  margin-top: 22px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.experience-tags li {
+  padding: 4px 12px;
+  font-size: 14px;
+  background: var(--color-hover);
+  border-radius: 50px;
+}
+
+
+
 /* ===== Адаптивность ===== */
 
 /* Планшеты и телефоны: бургер-меню, секции в колонку */
@@ -778,6 +986,10 @@ section.visible {
     padding: 80px 40px;
   }
 
+  #experience {
+    padding: 80px 40px 0;
+  }
+
   .projects-list {
     grid-template-columns: repeat(2, 1fr);
   }
@@ -856,6 +1068,11 @@ section.visible {
 
 /* Телефоны: проекты в горизонтальной карусели со снапом на карточку */
 @media (max-width: 768px) {
+  /* Справа от карточек нет места, а на телефонах прокручивают пальцем */
+  .experience-progress {
+    display: none;
+  }
+
   .projects-list {
     display: flex;
     gap: 20px;
@@ -906,6 +1123,39 @@ section.visible {
   #about,
   #projects {
     padding: 100px 16px 80px;
+  }
+
+  #experience {
+    padding: 100px 16px 0;
+  }
+
+  .experience-jobs {
+    padding-inline: 0;
+  }
+
+  .experience-item {
+    padding: 22px 18px;
+  }
+
+  .experience-role {
+    font-size: 22px;
+  }
+
+  .experience-period {
+    text-align: left;
+  }
+
+  /* Стаж отдельной строкой: без висящего разделителя при переносе */
+  .experience-duration {
+    display: block;
+  }
+
+  .experience-duration:not(:empty)::before {
+    content: none;
+  }
+
+  .experience-list {
+    font-size: 16px;
   }
 
   .about-container {

@@ -18,7 +18,7 @@
 		} catch (e) { /* хранилище недоступно: откроется главная */ }
 	</script>
 	<script src="./js/theme.js?v=4"></script>
-	<link rel="stylesheet" href="./css/style.css?v=10">
+	<link rel="stylesheet" href="./css/style.css?v=15">
 </head>
 
 <body>
@@ -69,6 +69,16 @@
 					</svg>
        			</a>
 				<div class="navbar-hover">Обо мне</div>
+			</li>
+			<li class="navbar-item">
+				<a href="#experience" class="navbar-link">
+					<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="512" height="512">
+						<path fill-rule="evenodd" d="M4,6H20a3,3,0,0,1,3,3V19a3,3,0,0,1-3,3H4a3,3,0,0,1-3-3V9A3,3,0,0,1,4,6ZM4,8A1,1,0,0,0,3,9V19a1,1,0,0,0,1,1H20a1,1,0,0,0,1-1V9a1,1,0,0,0-1-1Z"/>
+						<path d="M8,6V4a2,2,0,0,1,2-2h4a2,2,0,0,1,2,2V6H14V4H10V6Z"/>
+						<path d="M2,12.5H22v2H2Z"/>
+					</svg>
+				</a>
+				<div class="navbar-hover">Опыт работы</div>
 			</li>
 			<li class="navbar-item">
 				<a href="#projects" class="navbar-link">
@@ -172,6 +182,42 @@
 				</ul>
 			</div>
 		</section>
+		<section id="experience">
+			<div class="experience-title">Опыт работы</div>
+			<div class="experience-body">
+			<!-- Карточки мест работы прокручиваются внутри этого блока, заголовок остаётся на месте -->
+			<div class="experience-jobs">
+			<article class="experience-item">
+				<div class="experience-head">
+					<h3 class="experience-role">Веб-разработчик</h3>
+					<div class="experience-period">
+						Ноябрь 2025 — настоящее время
+						<span class="experience-duration" data-since="2025-11"></span>
+					</div>
+				</div>
+				<div class="experience-company">
+					<a href="https://creativelab.uz" target="_blank" rel="noopener">CreativeLab</a>
+					<span class="experience-city">· Ташкент</span>
+				</div>
+				<div class="experience-meta">Информационные технологии, системная интеграция, интернет · Разработка программного обеспечения</div>
+				<ul class="experience-list">
+					<li>Разработка и вёрстка сайтов для клиентов студии на HTML, CSS, JavaScript</li>
+					<li>Сбор требований, согласование задач и сроков напрямую с заказчиками</li>
+					<li>Доработка и поддержка сайтов после запуска, исправление ошибок</li>
+					<li>Работа с Git, ведение кода в репозиториях</li>
+				</ul>
+				<ul class="experience-tags" aria-label="Технологии">
+					<li>HTML</li>
+					<li>CSS</li>
+					<li>JavaScript</li>
+					<li>Git</li>
+				</ul>
+			</article>
+			</div>
+			<!-- Стрелка-индикатор прокрутки: удлиняется по ходу прокрутки списка -->
+			<div class="experience-progress" aria-hidden="true"></div>
+			</div>
+		</section>
 		<section id="projects">
 			<div class="projects-title">Pet-проекты</div>
 			<div class="projects-note" role="note">
@@ -211,7 +257,7 @@
 	</div>
 
 <!-- Скрипты -->
-<script src="./js/script.js?v=3"></script>
+<script src="./js/script.js?v=8"></script>
 <script src="./js/cursor.js?v=3"></script>
 
 </body>

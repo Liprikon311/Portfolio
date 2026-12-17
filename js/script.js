@@ -40,6 +40,58 @@ document.querySelectorAll('a[href^="#"]').forEach(link => {
 
 
 
+/* Начало подсчёта стажа в «Опыте работы» */
+// Склонение: 1 год, 2 года, 5 лет
+function plural(n, one, few, many) {
+    const mod10 = n % 10, mod100 = n % 100;
+    if (mod10 === 1 && mod100 !== 11) return one;
+    if (mod10 >= 2 && mod10 <= 4 && (mod100 < 12 || mod100 > 14)) return few;
+    return many;
+}
+
+// Стаж от месяца начала (data-since="ГГГГ-ММ") до текущего, текущий месяц считается, как на hh.ru
+document.querySelectorAll('[data-since]').forEach(el => {
+    const [year, month] = el.dataset.since.split('-').map(Number);
+    const now = new Date();
+    const total = (now.getFullYear() - year) * 12 + (now.getMonth() + 1 - month) + 1;
+    if (!(total > 0)) return;
+    const years = Math.floor(total / 12), months = total % 12;
+    const parts = [];
+    if (years) parts.push(`${years} ${plural(years, 'год', 'года', 'лет')}`);
+    if (months) parts.push(`${months} ${plural(months, 'месяц', 'месяца', 'месяцев')}`);
+    el.textContent = parts.join(' ');
+});
+/* Конец подсчёта стажа */
+
+
+
+/* Начало стрелки-индикатора прокрутки в «Опыте работы» */
+const experienceJobs = document.querySelector('.experience-jobs'),
+    experienceProgress = document.querySelector('.experience-progress');
+
+function updateExperienceProgress() {
+    const max = experienceJobs.scrollHeight - experienceJobs.clientHeight;
+    // Стрелка нужна, только если список можно прокрутить
+    experienceProgress.classList.toggle('is-active', max > 1);
+    const p = max > 1 ? Math.min(experienceJobs.scrollTop / max, 1) : 0;
+    experienceProgress.style.setProperty('--p', p.toFixed(4));
+}
+
+experienceJobs.addEventListener('scroll', updateExperienceProgress, { passive: true });
+// Пересчёт при изменении размеров области (окно, поворот экрана) и самих карточек
+const experienceResize = new ResizeObserver(updateExperienceProgress);
+experienceResize.observe(experienceJobs);
+experienceJobs.querySelectorAll('.experience-item').forEach(item => experienceResize.observe(item));
+// Карточки добавили или убрали: следим и за новыми
+new MutationObserver(() => {
+    experienceJobs.querySelectorAll('.experience-item').forEach(item => experienceResize.observe(item));
+    updateExperienceProgress();
+}).observe(experienceJobs, { childList: true });
+updateExperienceProgress();
+/* Конец стрелки-индикатора прокрутки */
+
+
+
 /* Начало скриптов карусели проектов (на телефонах) */
 const projectsList = document.querySelector('.projects-list'),
     projectsItems = document.querySelectorAll('.projects-item'),
